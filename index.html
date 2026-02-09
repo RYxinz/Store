@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>BRAMZ4YOU SHOWCASE – Savage Tools & Freebies</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700&family=Roboto+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --merah: #ff0033;
+      --merah-gelap: #b30024;
+      --hitam: #0a0a0a;
+      --abu-gelap: #1a1a1a;
+      --abu: #222222;
+      --putih: #f0f0f0;
+      --abu-terang: #333333;
+      --neon: rgba(255, 0, 51, 0.6);
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: 'Roboto Mono', monospace;
+      background: linear-gradient(135deg, var(--hitam) 0%, #10001a 100%);
+      color: var(--putih);
+      min-height: 100vh;
+      padding-bottom: 80px; /* space for bottom nav */
+    }
+    /* Sidebar */
+    #sidebar {
+      width: 260px;
+      background: var(--abu-gelap);
+      height: 100vh;
+      position: fixed;
+      left: -260px;
+      top: 0;
+      transition: left 0.4s ease;
+      z-index: 1000;
+      padding: 20px;
+      border-right: 2px solid var(--merah);
+      box-shadow: 5px 0 20px rgba(0,0,0,0.8);
+    }
+    #sidebar.active { left: 0; }
+    .sidebar-header {
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      margin-bottom: 30px;
+      color: var(--merah);
+      font-size: 1.5em;
+      text-shadow: 0 0 12px var(--neon);
+    }
+    .menu-item {
+      display: flex;
+      align-items: center;
+      padding: 15px 10px;
+      color: var(--putih);
+      text-decoration: none;
+      border-bottom: 1px solid var(--abu);
+      transition: all 0.3s;
+    }
+    .menu-item:hover {
+      background: var(--abu);
+      transform: translateX(8px);
+      box-shadow: 0 0 15px var(--neon);
+    }
+    .menu-item svg { margin-right: 15px; width: 28px; height: 28px; fill: var(--merah); filter: drop-shadow(0 0 5px var(--neon)); }
+    /* Hamburger Button */
+    #hamburger {
+      position: fixed;
+      top: 15px;
+      left: 15px;
+      z-index: 1100;
+      background: var(--merah);
+      border: none;
+      padding: 12px;
+      cursor: pointer;
+      border-radius: 8px;
+      box-shadow: 0 0 15px var(--neon);
+    }
+    #hamburger svg { fill: var(--putih); width: 32px; height: 32px; }
+    /* Bottom Navbar */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(10,10,10,0.9);
+      backdrop-filter: blur(10px);
+      border-top: 1px solid var(--merah);
+      z-index: 900;
+      display: flex;
+      justify-content: space-around;
+      padding: 12px 0;
+      box-shadow: 0 -4px 20px rgba(0,0,0,0.8);
+    }
+    .bottom-nav a {
+      color: var(--putih);
+      text-decoration: none;
+      font-weight: bold;
+      text-align: center;
+      transition: all 0.3s;
+      padding: 8px 15px;
+      border-radius: 8px;
+    }
+    .bottom-nav a:hover {
+      background: var(--merah);
+      color: var(--hitam);
+      box-shadow: 0 0 20px var(--neon);
+      transform: translateY(-3px);
+    }
+    .bottom-nav svg { width: 26px; height: 26px; fill: var(--merah); margin-bottom: 4px; display: block; margin: 0 auto; }
+    /* Main Content */
+    main {
+      padding: 80px 20px 100px 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-family: 'Orbitron', sans-serif;
+      text-align: center;
+      font-size: 2.8em;
+      color: var(--merah);
+      text-shadow: 0 0 25px var(--neon);
+      margin-bottom: 20px;
+    }
+    .subtitle { text-align: center; color: #aaa; margin-bottom: 50px; font-size: 1.2em; }
+    .section { margin: 60px 0; }
+    .card {
+      background: var(--abu-gelap);
+      border: 1px solid var(--merah);
+      border-radius: 14px;
+      padding: 30px;
+      margin: 30px auto;
+      max-width: 600px;
+      box-shadow: 0 10px 35px rgba(0,0,0,0.7);
+      transition: all 0.4s;
+    }
+    .card:hover {
+      transform: translateY(-12px);
+      box-shadow: 0 25px 60px var(--neon);
+    }
+    .card h3 { color: var(--merah); margin-bottom: 15px; text-align: center; font-size: 1.4em; }
+    .btn {
+      display: block;
+      width: fit-content;
+      margin: 20px auto;
+      background: var(--merah);
+      color: var(--putih);
+      padding: 14px 40px;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      text-align: center;
+      box-shadow: 0 5px 20px rgba(255,0,51,0.5);
+      transition: all 0.3s;
+    }
+    .btn:hover {
+      background: var(--merah-gelap);
+      transform: scale(1.1);
+      box-shadow: 0 15px 40px var(--neon);
+    }
+    .btn-donate { background: #00ff66; color: #000; }
+    .btn-donate:hover { background: #00cc55; }
+    footer {
+      text-align: center;
+      padding: 40px 20px;
+      color: #555;
+      border-top: 1px solid #333;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hamburger Button -->
+  <button id="hamburger">
+    <svg viewBox="0 0 24 24">
+      <rect y="4" width="24" height="3" rx="1.5"/>
+      <rect y="11" width="24" height="3" rx="1.5"/>
+      <rect y="18" width="24" height="3" rx="1.5"/>
+    </svg>
+  </button>
+
+  <!-- Sidebar (dengan Jam Jakarta) -->
+  <nav id="sidebar">
+    <div class="sidebar-header">MENU BRAMZ</div>
+    <a href="#" class="menu-item">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      <div>
+        Jakarta WIB<br>
+        <span id="jakarta-time" style="font-size:1.4em; font-weight:bold; color:var(--merah);">Loading...</span>
+      </div>
+    </a>
+    <a href="https://lynk.id/bramxnew" class="menu-item" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2h11c1.1 0 2 .9 2 2v11c0 1.1-.9 2-2 2H7zm0-2h11V5H7v11zM3 20h14v2H3z"/></svg>
+      Shop Lengkap
+    </a>
+    <a href="https://saweria.co/Ibamz" class="menu-item" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+      Donasi
+    </a>
+  </nav>
+
+  <!-- Bottom Navbar (Menu Utama di Bawah) -->
+  <nav class="bottom-nav">
+    <a href="https://lynk.id/bramxnew" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2h11c1.1 0 2 .9 2 2v11c0 1.1-.9 2-2 2H7zm0-2h11V5H7v11zM3 20h14v2H3z"/></svg>
+      Shop
+    </a>
+    <a href="https://saweria.co/Ibamz" target="_blank">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+      Donasi
+    </a>
+  </nav>
+
+  <!-- Main Content -->
+  <main>
+    <h1>BRAMZ4YOU SHOWCASE</h1>
+    <p class="subtitle">Tools Gratis Savage – Level Up Lu 🔥💀</p>
+
+    <!-- Item Gratis -->
+    <div class="section">
+      <div class="card">
+        <h3>Sc Bug Dark Union</h3>
+        <p>Sc Bug Wa free kalau Lu jual? emang ada yang mau?</p>
+        <a href="https://www.mediafire.com/file/thqjor3jcq1oecs/DARK_UNION%25282%2529.zip/file" class="btn" target="_blank" download>
+          DOWNLOAD
+        </a>
+        <a href="#" class="btn">
+          <svg viewBox="0 0 24 24" style="width:24px;height:24px;fill:white;vertical-align:middle;margin-right:10px;">
+            <path d="M7 18c-1.1 0-2-.9-2-2V5c0-1.1.9-2 2-2h11c1.1 0 2 .9 2 2v11c0 1.1-.9 2-2 2H7zm0-2h11V5H7v11zM3 20h14v2H3z"/>
+          </svg>
+          Keranjang
+        </a>
+      </div>
+    </div>
+
+    <!-- Tata Cara Kenon (Download) -->
+    <div class="section">
+      <div class="card">
+        <h3>Tata Cara Kenon</h3>
+        <p>Cara kenon Wa orang</p>
+        <a href="https://youtu.be/_HSqOqERfEA?si=amtEZpdUlYJo_LS-" class="btn" target="_blank" download>
+          LIHAT VIDEO
+        </a>
+      </div>
+    </div>
+
+    <!-- Info Sumber SMS Gratis (Download) -->
+    <div class="section">
+      <div class="card">
+        <h3>Grup Publik Nokos free</h3>
+        <p>Gas join tiap hari bagi bagi nokos free</p>
+        <a href="https://chat.whatsapp.com/FU0YPirvfYDGi6alYdGzUJ?mode=gi_t" class="btn" target="_blank" download>
+          LIHAT GRUP
+        </a>
+      </div>
+    </div>
+
+    <div class="card" style="text-align:center; max-width:700px; margin:60px auto;">
+      <h3>Support Karya Gue</h3>
+      <p>Kalo tools ini berguna, bantu gue tetep gas pol bikin Yang free dengan</p>
+      <a href="https://saweria.co/Ibamz" class="btn btn-donate" target="_blank">
+        DONASI SEKARANG
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    Thank You Kepada Bramzx – Sigma Overlord & Creator X Void<br>
+    © 2026 BRAMZ4YOU – Stay Brutal 😈🩸
+  </footer>
+
+  <!-- JS untuk Sidebar Toggle & Jam Jakarta -->
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const sidebar = document.getElementById('sidebar');
+
+    hamburger.addEventListener('click', () => {
+      sidebar.classList.toggle('active');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!sidebar.contains(e.target) && !hamburger.contains(e.target)) {
+        sidebar.classList.remove('active');
+      }
+    });
+
+    // Jam Jakarta (WIB = UTC+7)
+    function updateJakartaTime() {
+      const now = new Date();
+      const utc = now.getTime() + (now.getTimezoneOffset() * 60000);
+      const wib = new Date(utc + 3600000 * 7);
+      const timeStr = wib.toLocaleTimeString('id-ID', { hour12: false, hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      document.getElementById('jakarta-time').textContent = timeStr;
+    }
+    updateJakartaTime();
+    setInterval(updateJakartaTime, 1000);
+  </script>
+
+</body>
+  </html>
